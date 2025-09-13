@@ -1,0 +1,379 @@
+\documentclass{report}
+\author{}
+\date{}
+\usepackage{amsthm}
+\usepackage{amsmath}
+\usepackage{indentfirst}
+\usepackage{tabularray}
+\usepackage{graphicx}
+
+\graphicspath{ {../images/} }
+\title{Chapter 1}
+
+\begin{document}
+\chapter*{Chapter 1}
+\section*{Question 1.1}
+The induction does not cover \(n=2\). In this case, there are no middle horses ``2 through \(n-1\)''.
+
+\section*{Question 1.2}
+\begin{proof}
+We shall prove by induction that the answer is \(3^n-1\).
+The base case is true because when \(n=1\) we need 2 moves (from A to the middle peg, then to B).
+
+Assume that the hypothesis is true for \(n=k\). Imagine the case of \(k+1\) disks.
+In the process, we must somehow move the largest disk from A to B, through the middle peg.
+Before the largest disk can be moved to the middle peg, all \(k\) smaller disks must be moved to B.
+By the induction hypothesis, this takes \(3^k-1\) moves.
+Once the largest disk is on the middle peg, we must move all the smaller disks back onto A so that the largest disk can be moved onto B. By symmetry, this also takes \(3^k-1\) moves.
+Once the largest disk is on B, we can move the smaller disks back onto B, which takes another \(3^k-1\) moves.
+Hence, the total number of moves is \(3(3^k-1)+2 = 3^{k+1}-1\).
+\end{proof}
+
+\section*{Question 1.3}
+\begin{proof}
+We prove this by induction. The base case \(n=1\) is easily verified (the single disk goes on each peg at some point).
+
+Assume that the hypothesis is true for \(n=k\). Imagine the case of \(k+1\) disks. For every configuration, the largest disk is at the bottom of one of the pegs, while the other \(k\) disks are distributed across the 3 pegs.
+
+We review the process of moving the disks in Question 1.2. First, the \(k\) smaller disks need to be moved to B. By the induction hypothesis, this goes through every possible configuration of the \(k\) disks, with the largest disk on A. Similarly, since the \(k\) smaller disks have to be moved from B to A when the largest disk is on the middle peg, and from A to B when the largest disk is on B, by the induction hypothesis, all configuration of \(k\) disks are attained while the largest disk is on each peg. Hence, all configurations of \(k+1\) disks are attained.
+\end{proof}
+
+\section*{Question 1.4}
+\begin{proof}
+No. We prove this by induction. The base case \(n=1\) is easily verified since the single disk can be moved to any other peg.
+
+Assume that the hypothesis is true for \(n=k\). Imagine the case of \(k+1\) disks. If the largest disk doesn't need to move, then we are only moving the smaller \(k\) disks which requires at most \(2^k-1 < 2^{k+1}-1\) moves. 
+
+If the largest disk needs to move, without loss of generality, the largest disk needs to start on A and end on B. First, we move all \(k\) smaller disks onto the middle peg. By the induction hypothesis, this requires at most \(2^k-1\) moves. Then, we move the largest disk from A to B. Lastly, we distribute the \(k\) smaller disks to fit the ending configuration, which again requires at most \(2^k-1\) moves. Hence, we require at most \(2(2^k-1)+1=2^{k+1}-1\) moves.
+\end{proof}
+
+\section*{Question 1.5}
+\begin{proof}
+No. The key fact here is two circles can intersect in at most two points. Hence, the fourth circle can only intersect the existing three circles in at most 6 points. Since each intersection can only yield one new region, this results in at most 14 regions.
+\end{proof}
+
+\section*{Question 1.6}
+\begin{proof}
+The reasoning is similar to that in Section 1.2. For \(n=1\), the answer is clearly 0.
+
+Suppose we have \(n-1\geq 1\) lines intersecting in a way with the maximum number of regions, and a new line intersects all of them at separate points. The first and last intersection form regions that are bordered by only one other line and are hence unbounded, while the intersections in between are bounded by two other lines and hence form bounded regions. Hence, \(n-2\) new bounded regions are formed with the \(n\)th line.
+
+This is an arithmetic progression from 1 to \(n-2\), for which we know the formula to be \(\frac{(n-2)(n-1)}{2}\).
+\end{proof}
+
+\section*{Question 1.7}
+The base case \(n=1\) is not covered. In fact, \(H(1)=J(2)-J(1)=1-1=0\).
+
+\section*{Question 1.8}
+\begin{proof}
+We calculate:
+\[Q_2=\frac{1-\beta}{\alpha}\]
+\[Q_3=\frac{1-\frac{1-\beta}{\alpha}}{\beta}=\frac{\alpha-1+\beta}{\alpha\beta}\]
+\[Q_4=\frac{1-\frac{\alpha-1+\beta}{\alpha\beta}}{\frac{1-\beta}{\alpha}}=\frac{\frac{\alpha\beta-\alpha+1-\beta}{\alpha\beta}}{\frac{1-\beta}{\alpha}}=\frac{\frac{(1-\alpha)(1-\beta)}{\alpha\beta}}{\frac{1-\beta}{\alpha}}=\frac{1-\alpha}{\beta}\]
+\[Q_5=\frac{1-\frac{1-\alpha}{\beta}}{\frac{\alpha-1+\beta}{\alpha\beta}}=\frac{\frac{\beta-1+\alpha}{\beta}}{\frac{\alpha-1+\beta}{\alpha\beta}}=\alpha\]
+\[Q_6=\frac{1-\alpha}{\frac{1-\alpha}{\beta}}=\beta\]
+Hence, the sequence is periodic with period 5 with the values calculated above.
+\end{proof}
+
+\section*{Question 1.9}
+\subsection*{Part a}
+\begin{proof}
+Suppose \(P(n)\) is true for all \(x_i\), including \(x_n=\frac{x_1+\cdots+x_{n-1}}{n-1}\).
+\[
+    \begin{aligned}
+    \frac{x_1+\cdots+x_n}{n} &= \frac{(x_1+\cdots+x_{n-1})+x_n}{n} \\
+                             &= \frac{(n-1)x_n + x_n}{n} \\
+                             &= x_n
+    \end{aligned}
+\]
+Hence,
+\[
+    \begin{aligned}
+    x_1\ldots x_n   &\leq \left(\frac{x_1+\cdots+x_n}{n}\right)^n \\
+                    &= x_n^n
+    \end{aligned}
+\]
+Dividing \(x_n\) on both sides, we obtain
+\[
+    \begin{aligned}
+    x_1\ldots x_{n-1}   &\leq x_n^{n-1} \\
+                        &= \left(\frac{x_1+\cdots+x_{n-1}}{n-1}\right)^{n-1}
+    \end{aligned}
+\]
+which is exactly the statement for \(P(n-1)\).
+\end{proof}
+
+\subsection*{Part b}
+\begin{proof}
+\[
+    \begin{aligned}
+    x_1\ldots x_{2n}    &= (x_1\ldots x_n)(x_{n+1}\ldots x_{2n}) \\
+                        &\leq \left(\frac{x_1+\cdots+x_n}{n}\right)^{n}\left(\frac{x_{n+1}+\cdots+x_{2n}}{n}\right)^{n}\text{by }P(n) \\
+                        &= \left(\frac{x_1+\cdots+x_n}{n}\cdot\frac{x_{n+1}+\cdots+x_{2n}}{n}\right)^{n} \\
+                        &\leq \left(\left(\frac{\frac{x_1+\cdots+x_{2n}}{n}}{2}\right)^2\right)^{n}\text{by }P(2) \\
+                        &= \left(\frac{x_1+\cdots+x_{2n}}{2n}\right)^{2n}
+    \end{aligned}
+\]
+\end{proof}
+
+\subsection*{Part c}
+\begin{proof}
+We can convert this into a normal induction problem. Note that since \(P(2)\) is true, part (a) implies the base case \(P(1)\) is true.
+
+Suppose \(P(n)\) is true. Then \(P(n+1)=P(2n-(n-1))\) where \(n-1\geq 0\). By part (b), \(P(2n)\) is true, and by part (a), performing backwards induction \(n-1\) times means that \(P(n+1)\) is true. Hence, by induction, \(P(n)\) is true for all \(n\).
+\end{proof}
+
+\section*{Question 1.10}
+\begin{proof}
+We prove this by induction. The case \(n=0\) is trivial. Assume \(Q_n\) and \(R_n\) are true. Consider the case of \(n+1\) disks.
+
+Let us call the last peg C and consider the case of moving all disks from A to B. In order to move the largest disk from A to B, all \(n\) smaller disks have to be moved anticlockwise onto C first. By the induction hypothesis, this takes \(R_{n-1}\) moves. After the largest disk is moved onto C, all the smaller disks need to be moved anticlockwise from C to B. By symmetry, this also takes \(R_{n-1}\) moves. Hence, \(Q_n=R_{n-1}+1+R_{n-1}=2R_{n-1}+1\).
+
+Now consider the case of moving all disks from B to A. In order to move the largest disk from B to A, it must be moved to C first. To achieve this, all \(n\) smaller disks have to be moved anti-clockwise onto A first, which takes \(R_{n-1}\) moves. Then, after the largest disk is moved onto C, the smaller disks have to be moved clockwise from A to B before the largest disk can be moved to A. This takes \(Q_{n-1}\) moves. Finally, once the largest disk is on A, the smaller disks have to be moved anticlockwise from B to A, which takes \(R_{n-1}\) moves. Hence, \(R_n=R_{n-1}+1+Q_{n-1}+1+R_{n-1}=(2R_{n-1}+1)+Q_{n-1}+1=Q_n+Q_{n-1}+1\).
+\end{proof}
+
+\section*{Question 1.11}
+\subsection*{Part a}
+\begin{proof}
+The answer is really just twice that of the Tower of Hanoi, i.e. \(2^{n+1}-2\). To prove this rigorously, we can just use a very similar induction argument. The base case \(n=1\) (2 disks) needs 2 moves.
+
+Suppose it is true for \(2n\) disks, and consider the case of \(2n+2\) disks. Let us call the pegs A, B, C, and WLOG, we need to move the disks from A to C.
+
+In order to move the largest disks from A to C, we first need to move the \(2n\) smaller disks from A to B, which takes \(2^{n+1}-2\) moves by the induction hypothesis. After the two largest disks are moved to C, we need to move the smaller disks from B to C, which again takes \(2^{n+1}-2\) moves. Hence, the total number of moves is \(2^{n+1}-2 + 2 + 2^{n+1}-2 = 2^{n+2} - 2\).
+\end{proof}
+
+\subsection*{Part b}
+\begin{proof}
+It turns out we don't need induction for this. Consider the case of \(2n\) disks. Let us call the pegs A, B, C, and WLOG, we need to move the disks from A to C.
+
+In order to move the last disk from A to C, we need to move the second last disk to B, which means that we have to move the \(2n-2\) smaller disks from A to C in any order. By part (a), this requires \(2^n - 2\) moves.
+
+After the second last disk is moved to B, we need to move the smaller disks onto B too, in order to move the last disk to C. After moving the last disk to C, we need to reverse the movement of the other disks from B to A, except that we are moving them to C instead of A. All in all, we are moving the smaller disks 4 times, and the largest disks 3 times. This takes \(4*(2^n - 2)+3=2^{n+2}-5\) moves. Note that since we are reversing the movement of the smaller disks after moving them to B, the order remains the same at the end.
+\end{proof}
+
+\section*{Question 1.12}
+\begin{proof}
+Let us call the pegs A, B, C, and WLOG, we need to move the disks from A to C. We prove by induction that the answer is \(\sum_{i=1}^n2^{n-i}m_i\). When \(n=1\), we just move each of the \(m_1\) disks of the same size from A to C, so the base case is satisfied.
+
+Suppose that we have proven this for \(n=k\). Consider \(n=k+1\). In order to move the \(m_{k+1}\) largest disks from A to C, we need to move the smaller disks to B. By the induction hypothesis, this takes \(\sum_{i=1}^k2^{k-i}m_i\) moves.
+
+After moving the \(m_{k+1}\) largest disks to C, we need to move the smaller disks from B to C, which takes another \(\sum_{i=1}^k2^{k-i}m_i\) moves. Hence, the moves required is
+\[
+    \begin{aligned}
+    2\sum_{i=1}^k2^{k-i}m_i+m_{k+1} &= \sum_{i=1}^k2^{k+1-i}m_i+2^0m_{k+1} \\
+                                    &= \sum_{i=1}^k2^{k+1-i}m_i+2^{k+1-(k+1)}m_{k+1} \\
+                                    &= \sum_{i=1}^{k+1}2^{k+1-i}m_i
+    \end{aligned}
+\]
+and the induction is complete.
+\end{proof}
+
+\section*{Question 1.13}
+\begin{proof}
+The reasoning is very similar to that for bent lines, except that instead of \(2n\) total lines we have \(3n\). Each bend loses two regions (note: the infinite half-lines are parallel so they never intersect, so the bends only induce region loss from the intersection of the infinite half-line and segment and no other intersections). 
+
+In addition, each pair of \(n\) parallel lines lose one region from not intersecting. Hence, the answer is \(\frac{3n(3n+1)}{2}+1-4n-n=\frac{9n^2-7n+2}{2}\).
+\end{proof}
+
+\section*{Question 1.14}
+\begin{proof}
+Similar to the 2D version, a new region is created with every intersection. Planes intersect in lines. Hence, if there are \(n\) planes, adding a new plane will intersect in up to \(n\) lines in the plane, and we know that \(n\) lines intersect in at most \(\frac{n(n+1)}{2}+1\) points in the plane, each creating a new region. Therefore, \(P_{n+1}=P_n+\frac{n(n+1)}{2}+1\).
+
+In particular, since \(P_1=2\), \(P_5 = 2 + 2 + 4 + 7 + 11 = 26\).
+\end{proof}
+
+\section*{Question 1.15}
+\begin{proof}
+Clearly, this is only defined for \(n\geq2\), and \(I(2)=2\), \(I(3)=1\). By the same reasoning, \(I(2n) = 2I(n)-1\), and \(I(2n+1) = 2I(n)+1\) for \(n\geq2\). Using this, let's calculate some values:
+\[
+\begin{tblr}{c|c|ccc|cccccc|c}
+    n    & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\
+\hline
+    I(n) & 2 & 1 & 3 & 5 & 1 & 3 & 5 & 7 & 9  & 11 & 1
+\end{tblr}
+\]
+From this, we conjecture that for \(n=3\cdot2^k+l\) with \(l<3\cdot2^k\), \(I(n)=2l+1\). Let us proceed with induction on \(k\). For \(k=1\) and \(l=0,1,2\), the table above shows us that the base case is satisfied.
+
+Suppose we have proved this for \(k=a\). Then given \(n=3\cdot 2^{a+1}+l\) for some \(l<3\cdot2^a\), suppose \(l=2b\) is even so that \(n\) is even. Then
+\[
+    \begin{aligned}
+    I(n) &= I(3\cdot2^{a+1}+2b) \\
+         &= 2I(3\cdot2^a+b)-1 \\
+         &= 2(2b + 1) - 1 \\
+         &= 2l + 1 \\
+    \end{aligned}
+\]
+
+Note that \(b<3\cdot2^a\) because \(2b=l<3\cdot 2^{a+1}\), hence the induction hypothesis applies in the third equation. Now suppose \(l=2b+1\) is odd so that \(n\) is odd. Then similarly,
+\[
+    \begin{aligned}
+    I(n) &= I(3\cdot2^{a+1}+2b+1) \\
+         &= 2I(3\cdot2^a+b)+1 \\
+         &= 2(2b + 1) + 1 \\
+         &= 2l + 1
+    \end{aligned}
+\]
+And we are done with the induction.
+\end{proof}
+
+\section*{Question 1.16}
+\begin{proof}
+Let us write \(g(n)=A(n)\alpha+B(n)\gamma+C(n)\beta_0+D(n)\beta_1\). We need 4 equations to solve for 4 parameters.
+
+First, the function \(g(n)=n\) is clearly satisfied by the values \(\alpha=1, \gamma=-1, \beta_0=0, \beta_1=1\), which yields \(A(n)-B(n)+D(n)=n\).
+
+Now let's try \(g(n)=1\). This can be satisfied by the values \(\alpha=1, \gamma=0, \beta_0=-2, \beta_1=-2\), which yields \(A(n)-2C(n)-2D(n)=1\).
+
+We also try something similar to the generalized Josephus recurrence. Suppose \(n=2^m+l\) where \(0\leq l<2^m\). Then if we  set \(\alpha=g(1)=1\) and \(\gamma, \beta_0, \beta_1\) equal to 0, we have \(g(2n)=3g(n)=g(2n+1)\), which defines the function \(g(n)=3^m\), and we have \(A(n)=3^m\).
+
+We need one more equation. Here, let us set \(\alpha=1, \gamma=0, \beta_0=0, \beta_1=1\). Then \(g(2n)=3g(n)\) and \(g(2n+1)=3g(n)+1\). Let's calculate some values:
+\[
+\begin{tblr}{c|c|cc|cccc|c}
+    n    & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+\hline
+    g(n) & 1 & 3 & 4 & 9 & 10 & 12 & 13 & 27 \\
+         & 3^0 & 3^1 & 3^1 + 3^0 & 3^2 & 3^2 + 3^0 & 3^2 + 3^1 & 3^2 + 3^1 + 3^0 & 3^3 \\
+\hline
+    g(n)_3 & 1 & 10 & 11 & 100 & 101 & 110 & 111 & 1000
+\end{tblr}
+\]
+If we express the values of \(g(n)\) in terms of powers of 3 as in the third row above, it turns out that \(g(n)\) has the same base 3 representation that \(n\) has in base 2. In other words, if \(n=\sum_{i=0}^m a_i2^i\) where \(0\leq a_i\leq 1\) and \(a_m=1\), then \(g(n)=\sum_{i=0}^m a_i3^i\). This is the radix-changing solution in the last part of the chapter. Let's prove this by induction on \(m\).
+
+The base case \(m=0\), where we only have \(n=1\), is clear. Suppose that we have proved this for \(m=k\). Take \(n=\sum_{i=0}^{k+1} a_i2^i\). Suppose \(a_0=0\) so that \(n\) is even. Then
+\[
+    \begin{aligned}
+    g(n) &= g\left(\sum_{i=1}^{k+1} a_i2^i\right) \\
+         &= 3g\left(\sum_{i=1}^{k+1} a_i2^{i-1}\right) \\
+         &= 3g\left(\sum_{i=0}^k a_{i+1}2^i\right) \\
+         &= 3\left(\sum_{i=0}^k a_{i+1}3^i\right) \\
+         &= \sum_{i=0}^k a_{i+1}3^{i+1} \\
+         &= \sum_{i=1}^{k+1} a_i3^i \\
+         &= \sum_{i=0}^{k+1} a_i3^i
+    \end{aligned}
+\]
+Now suppose \(a_0=1\) so that \(n\) is odd. Then
+\[
+    \begin{aligned}
+    g(n) &= g\left(\sum_{i=1}^{k+1} a_i2^i+1\right) \\
+         &= 3g\left(\sum_{i=1}^{k+1} a_i2^{i-1}\right)+1 \\
+         &= 3g\left(\sum_{i=0}^k a_{i+1}2^i\right)+1 \\
+         &= 3\left(\sum_{i=0}^k a_{i+1}3^i\right)+1 \\
+         &= \sum_{i=0}^k a_{i+1}3^{i+1}+1 \\
+         &= \sum_{i=1}^{k+1} a_i3^i+1 \\
+         &= \sum_{i=0}^{k+1} a_i3^i
+    \end{aligned}
+\]
+And the induction is complete.
+
+Hence, the values \(\alpha=1, \gamma=0, \beta_0=0, \beta_1=1\) lead us to the final equation \(A(n)+D(n)=\sum_{i=0}^m a_i3^i\). Since \(A(n)=3^m\) and \(a_m=1\), we have \(D(n)=\sum_{i=0}^{m-1} a_i3^i\) or 0 when \(n=1\). The other two equations give us \(B(n)=n-A(n)-D(n)=n-\sum_{i=0}^m a_i3^i\) and \(C(n)=\frac{1-A(n)+2D(n)}{2}=\frac{3^m+1}{2}+\sum_{i=0}^{m-1} a_i3^i\).
+\end{proof}
+
+\section*{Question 1.17}
+\begin{proof}
+First, denote \(S_n=\sum_{i=1}^n i\). Then \(S_n=\frac{n(n+1)}{2}\) and \(S_{n-1}=\frac{n(n-1)}{2}\).
+
+Let us name the pegs A, B, C, D. Suppose we have \(S_n\) disks and WLOG we want to move them from A to D. We can do this in the following way. 
+
+First, transfer the smallest \(S_{n-1}\) disks onto peg B in \(W_{S_{n-1}}\) moves. Then, move the largest \(S_n-S_{n-1}=n\) disks onto D. However, note that we cannot use peg B since the smaller disks are on it, so this reduces to the three peg problem. Hence, this takes \(T_n\) moves. Lastly, move the smallest \(S_{n-1}\) disks from peg B onto peg D (we can now use all four pegs freely) with \(W_{S_{n-1}}\) moves. Hence, we have demonstrated a set of possible moves with \(2W_{S_{n-1}}+T_n\) moves, therefore \(W_{S_n}\) is at most that number.
+
+A function with \(f(1)=1\) satisfying the recurrence \(f(n)=2f(n-1)+T_n\) would suffice. We prove by induction that \(f(n)=(n-1)2^n+1\) is such a function. The base case \(f(1)=1\) is clearly satisfied.
+
+Assume that we have proven this for \(n=k\). Then
+\[
+    \begin{aligned}
+    f(k+1) &= k2^{k+1}+1 \\
+           &= (k-1)2^{k+1}+2^{k+1}+1 \\
+           &= 2(k-1)2^k+2^{k+1}+2-1 \\
+           &= 2((k-1)2^k+1)+(2^{k+1}-1) \\
+           &= 2f(k)+T_{k+1}
+    \end{aligned}
+\]
+And the induction is complete.
+\end{proof}
+
+\section*{Question 1.18}
+Each bent line is defined by the two half-lines \(n^j y=-x+n^{2j}\) and \((n^j+n^{-n})y=-x+n^{2j}\), \(y>=0\). These define the maximum \(Z_n\) regions if each half line intersects all other half lines from a different bent line, and all these intersections are distinct. We assume \(n\geq 2\) since the case \(n=1\) is trivial.
+
+Let us consider the \(k\)th and \(l\)th bent line. There are three kinds of intersections: intersections of two lines of the first type, intersections of two lines of the second type, and intersections of one line of each type.
+
+\subsubsection*{Case 1: Two lines of the first type}
+
+WLOG, \(k<l\). The equations of the lines are \(n^k y=-x+n^{2k}\) and \(n^l y=-x+n^{2l}\). Solving this yields \((n^k-n^l)y=n^{2k}-n^{2l}\) or \(y=n^k+n^l\), and \(n^k(n^k+n^l)=-x+n^{2k}\) or \(x=-n^k n^l\). We also note that \(y>0\) which means that the lines do in fact intersect.
+
+Now we show that these are all distinct. If \(n^{k_1}+n^{l_1}=n^{k_2}+n^{l_2}\), with \(k_1<l_1,k_2<l_2,k_1\leq k_2\), then \(k_1=k_2\) otherwise the LHS is not divisible by \(n_{k_2}\), in which case we also have \(l_1=l_2\). In fact, we have proved that all the y-coordinates are distinct.
+
+\subsubsection*{Case 2: Two lines of the second type}
+The equations of the lines are \((n^k+n^{-n})y=-x+n^{2k}\) and \((n^l+n^{-n})y=-x+n^{2l}\). Solving this again yields \(y=n^k+n^l\), and \(x=-n^k n^l - n^{-n}(n^k+n^l)\). Similar to case 1, all the y-coordinates are distinct.
+
+\subsubsection*{Case 3: One line of each type}
+WLOG, the equations of the lines are \(n^k y=-x+n^{2k}\) and \((n^l+n^{-n})y=-x+n^{2l}\). Solving this yields \(y=\frac{n^{2k}-n^{2l}}{n^k-n^l-n^{-n}}\) (note that \(y>0\) since \(n^{-n}<1\)), and \(x=n^{2k}-\frac{n^k(n^{2k}-n^{2l})}{n^k-n^l-n^{-n}}=\frac{n^{k+2l}-n^{2k+l}-n^{2k-n}}{n^k-n^l-n^{-n}}\).
+
+Now we show that these are all distinct. If \(\frac{n^{2k_1}-n^{2l_1}}{n^{k_1}-n^{l_1}-n^{-n}}=\frac{n^{2k_2}-n^{2l_2}}{n^{k_2}-n^{l_2}-n^{-n}}\), then
+\[(n^{2k_1}-n^{2l_1})(n^{k_2}-n^{l_2}-n^{-n})= (n^{2k_2}-n^{2l_2})(n^{k_1}-n^{l_1}-n^{-n})\]
+which leads to
+\begin{multline*}
+(n^{2k_1}-n^{2l_1})(n^{k_2}-n^{l_2})-(n^{2k_2}-n^{2l_2})(n^{k_1}-n^{l_1})=\\
+((n^{2k_1}-n^{2l_1})-(n^{2k_2}-n^{2l_2}))n^{-n}
+\end{multline*}
+WLOG, assume \(k_1\) is the smallest power. Then dividing both sides by \(n^{2k_1}\),
+\begin{multline*}
+(n^{k_1}-n^{2l_1-k_1})(n^{k_2-k_1}-n^{l_2-k_1})-(n^{2k_2-k_1}-n^{2l_2-k_1})(1-n^{l_1-k_1})=\\
+((1-n^{2l_1-2k_1})-(n^{2k_2-2k_1}-n^{2l_2-2k_1}))n^{-n}
+\end{multline*}
+The LHS is an integer, hence the RHS must be too, meaning \(n^n|(1-n^{2l_1-2k_1})-(n^{2k_2-2k_1}-n^{2l_2-2k_1})\), which can only be true if \(1-n^{2l_1-2k_1}=0\) or \(l_1=k_1\). Substituting this into the second last equation yields \(l_2=k_2\), and we have shown that they are all distinct.
+
+\subsubsection*{Intersections of different types do not coincide}
+While we have shown that intersections of the same type are all distinct, we still need to show that intersections of different types do not coincide.
+
+This is clear for Case 1 and 2, since the intersections of Case 2 are just those of Case 1 displaced by some amount in the \(x\)-axis, but all the intersections within each case have different \(y\)-coordinate.
+
+We also see that the \(y\)-coordinates of Case 3 are different from those of Case 1 and 2, otherwise \(\frac{n^{2k_1}-n^{2l_1}}{n^{k_1}-n^{l_1}-n^{-n}}=n^{k_2}+n^{l_2}\) implies  \(n^{2k_1}-n^{2l_1}-(n^{k_2}+n^{l_2})(n^{k_1}-n^{l_1})=-(n^{k_2}+n^{l_2})n^{-n}\). If \(m\geq1\) is the minimum of the \(k,l\), then we divide both sides by \(m\). Since the LHS is an integer, so is the RHS \(-(n^{k_2-m}+n^{l_2-m})n^{-n}\). But \(0\leq k_2-m,l_2-m<n\), hence \(n^{k_2-m}+n^{l_2-m}<n^n\), which means the RHS is an integer with absolute value greater than 0 and smaller than 1, a contradiction. With this, we have proven that all intersection points are distinct, and we are done.
+
+\section*{Question 1.19}
+\begin{proof}
+Let us first consider the case of two bent lines.
+
+\begin{figure}[h]
+\includegraphics[width=8cm]{concrete_mathematics_1_19}
+\centering
+\end{figure}
+
+Suppose we start with one bent line DCE with angle \(\alpha\), and we want to have another bent line with angle \(\beta\) with both line segments intersecting both line segments of DCE\@. Suppose one line segment (say GF) intersects both CD and CE\@, where F is the zig. In order for the second line segment HF to also do the same, \(\angle DCF+\angle HFC<180^\circ\), or \(\angle ECF+\angle GFC<120^\circ\) if \(\alpha,\beta=30^\circ\).
+
+In particular, the difference between the angle of CE and FH (with reference to the \(x\)-axis) is
+\[
+    \begin{aligned}
+    \angle ECA-\angle HFC &= (180^\circ-\angle ECF)-(\angle GFC+\beta) \\
+                          &= (180^\circ-30^\circ)-(\angle ECF+\angle GFC) \\
+                          & > 30^\circ
+    \end{aligned}
+\]
+
+In order words, if each zig is \(30^\circ\), then each pair of bent lines must be angled more than \(30^\circ\) away from each other. Hence, it is not possible when \(n\geq360^\circ/30^\circ=12\), but possible otherwise.
+\end{proof}
+
+\section*{Question 1.20}
+\begin{proof}
+Let us write \(g(n)=A(n)\alpha+B(n)\gamma_0+C(n)\gamma_1+D(n)\beta_0+E(n)\beta_1\).
+
+For \(\gamma_0,\gamma_1=0\), we refer to Question 1.16 and the discussion on radix-changing solutions in the chapter. Keeping in mind that the radix changes to 4 instead of 3, we get 
+\(A(n)=4^m\), \(E(n)=\sum_{i=0}^{m-1} a_i4^i\) if \(n=\sum_{i=0}^m a_i2^i\) where \(a_m=1\), or 0 when \(n=1\). Finally, \(D_n=\frac{4^m+1}{3}+\sum_{i=0}^{m-1} a_i4^i\).
+
+The function \(h(n)=n^2\) is satisfied by \(\alpha=1, \gamma_0=0, \gamma_1=4, \beta_0=0, \beta_1=1\), which yields \(A(n)+4C(n)+E(n)=n^2\). Hence, \(C(n)=\frac{n^2-\sum_{i=0}^m a_i4^i}{4}\)
+
+Finally, the function \(h(n)=n\) is satisfied by the values \(\alpha=1, \gamma_0=-2, \gamma_1=-2, \beta_0=0, \beta_1=1\), which yields \(A(n)-2B(n)-2C(n)+E(n)=n\), i.e.\ \(B(n) = 
+\frac{1}{2}(\sum_{i=0}^m a_i4^i-n-\frac{n^2-\sum_{i=0}^m a_i4^i}{2})=\frac{3\sum_{i=0}^m a_i4^i-n^2-2n}{4}\).
+
+\end{proof}
+
+\section*{Question 1.21}
+\begin{proof}
+We show that \( m=(2n)! \) selects the last position, then second last, etc.\ in order, hence all the bad guys go first.
+
+First, we note that if there are \(k\) people in a circle, counting \(k\) people will end up at the last person. In fact, any multiple of \(k\) will also end up at the last person (since counting \(k\) people ends up going one full circle and reaching the same person).
+
+Hence, counting \( (2n)! \) people will end up at the last person, since it is a multiple of \(2n\). This covers the base case and we proceed by induction.
+
+Suppose that we have removed \(k<2n\) people, so there are \(2n-k\) people left. Since the one removed was the last position, we start counting from the first person again. Since \((2n)!\) is a multiple of \(2n-k\), we will end up removing the last person again, and the induction is complete.
+\end{proof}
+\end{document}
